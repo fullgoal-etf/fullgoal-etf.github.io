@@ -429,13 +429,33 @@ decorateTables();updateControlState();updateNavigation();
     const circles=points.map(p=>`<circle cx="${x(p)}" cy="${y(p)}" r="3" class="share-point"/><circle cx="${x(p)}" cy="${y(p)}" r="11" class="share-hit" tabindex="0" role="img" aria-label="${esc(p.date+' · 市占率 '+(p.value*100).toFixed(4)+'%')}" data-share-tip="${esc(p.date+' · 市占率 '+(p.value*100).toFixed(4)+'%')}"><title>${esc(p.date)} · ${(p.value*100).toFixed(4)}%</title></circle>`).join('');
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(series.name)}${esc(D.periodLabel)}市占率走势">${grid}${paths}${dateLabels}${circles}</svg>`;
   }
+  async function exportShareTrends(button,status){
+    const scroll={x:scrollX,y:scrollY};let sheet;
+    button.disabled=true;button.textContent='正在导出…';status.textContent='';
+    try{
+      await document.fonts.ready;
+      const content=host.querySelector('.share-trends-grid');
+      if(!content)throw new Error('市占率图表尚未加载');
+      sheet=document.createElement('div');sheet.className='share-trends-export-sheet';sheet.style.cssText='position:absolute;left:-100000px;top:0;width:1180px;padding:28px;background:#fff;z-index:-1';
+      const heading=document.createElement('div');heading.innerHTML=`<h2 style="margin:0 0 6px;color:#173b62">富国规模市占率变化 · ${esc(D.periodLabel)}</h2><p style="margin:0 0 20px;color:#68798b">${esc(pair.start)} 至 ${esc(pair.end)} · 市占率 % · 变化 BP</p>`;
+      const clone=content.cloneNode(true);clone.style.setProperty('grid-template-columns','repeat(2,minmax(0,1fr))','important');clone.querySelectorAll('.share-trend-tooltip').forEach(node=>node.remove());
+      sheet.append(heading,clone);document.body.append(sheet);
+      await new Promise(requestAnimationFrame);
+      const bounds=sheet.getBoundingClientRect(),scale=Math.min(2.5,16000/Math.max(bounds.width,bounds.height),Math.sqrt(40000000/(bounds.width*bounds.height)));
+      const canvas=await html2canvas(sheet,{backgroundColor:'#fff',scale,logging:false,windowWidth:1240,windowHeight:Math.max(innerHeight,Math.ceil(bounds.height)),scrollX:0,scrollY:0});
+      const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('图片生成失败')),'image/png'));
+      const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=('富国规模市占率变化_'+D.periodLabel+'_'+window.ETF_DATA_META.nominalRecordDate).replace(/[\\/:*?"<>|]/g,'_')+'.png';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='图片已导出';
+    }catch(error){status.textContent='导出失败，请重试';console.error('Market share export failed',error)}
+    finally{sheet?.remove();button.disabled=false;button.textContent='导出图片';if(Math.abs(scrollY-scroll.y)>1||Math.abs(scrollX-scroll.x)>1)scrollTo({left:scroll.x,top:scroll.y,behavior:'instant'});}
+  }
   function render(){
     const series=selectedHistory();
     window.ETF_SHARE_TREND={source:ACTIVE_PERIOD,sourceLabel:D.periodLabel+' · 区间市占率',selectedDates:series[0]?.points.map(p=>p.date)||[],series,chartSvg};
-    host.innerHTML=`<div class="share-trends-heading"><div><h3>富国规模市占率变化 · ${esc(D.periodLabel)}</h3><p>${esc(pair.start)} 至 ${esc(pair.end)} · 区间首尾采用底稿，区间内为周度记录</p></div><span class="share-trends-unit">市占率 % · 变化 BP</span></div><div class="share-trends-grid">${series.map((s,i)=>{
-      const ps=s.points.filter(p=>Number.isFinite(p.value)),group=pair.groups[i],first={value:group.shareStart},last={value:group.shareEnd},change=group.changeBp;
-      return `<article class="share-trend-card ${i===0?'share-trend-total':''}" data-share-series="${i}"><div class="share-trend-card-head"><h4>${esc(s.name)}</h4><div class="share-trend-stats"><strong>${pct(last?.value)}</strong><span class="share-trend-delta ${change>.05?'up':change<-.05?'down':'flat'}">${bp(change)}</span></div></div><div class="share-trend-plot">${chartSvg(s)}</div><div class="share-trend-tooltip" role="status" hidden></div><div class="share-trend-card-foot"><span>${esc(D.periodLabel)}变化 · ${ps.length}个记录</span><span>${pct(first?.value)} → ${pct(last?.value)}</span></div></article>`;
+    host.innerHTML=`<div class="share-trends-heading"><div><h3>富国规模市占率变化 · ${esc(D.periodLabel)}</h3><p>${esc(pair.start)} 至 ${esc(pair.end)}</p></div><div class="share-trends-actions"><span class="table-export-status" role="status"></span><button type="button" class="table-export-button">导出图片</button></div></div><div class="share-trends-grid">${series.map((s,i)=>{
+      const group=pair.groups[i],first={value:group.shareStart},last={value:group.shareEnd},change=group.changeBp;
+      return `<article class="share-trend-card ${i===0?'share-trend-total':''}" data-share-series="${i}"><div class="share-trend-card-head"><h4>${esc(s.name)}</h4><div class="share-trend-stats"><strong>${pct(last?.value)}</strong><span class="share-trend-delta ${change>.05?'up':change<-.05?'down':'flat'}">${bp(change)}</span></div></div><div class="share-trend-plot">${chartSvg(s)}</div><div class="share-trend-tooltip" role="status" hidden></div><div class="share-trend-card-foot"><span>${pct(first?.value)} → ${pct(last?.value)}</span></div></article>`;
     }).join('')}</div>`;
+    const exportButton=host.querySelector('.share-trends-actions button'),exportStatus=host.querySelector('.share-trends-actions [role="status"]');exportButton.onclick=()=>exportShareTrends(exportButton,exportStatus);
     host.querySelectorAll('.share-trend-card').forEach(card=>{const tip=card.querySelector('.share-trend-tooltip');const show=e=>{const hit=e.target.closest('[data-share-tip]');if(hit){tip.textContent=hit.dataset.shareTip;tip.hidden=false}};card.addEventListener('pointerover',show);card.addEventListener('focusin',show);card.addEventListener('pointerdown',show);card.addEventListener('pointerleave',()=>tip.hidden=true);card.addEventListener('focusout',()=>tip.hidden=true)});
   }
   function resizeCharts(){host.querySelectorAll('.share-trend-card').forEach(card=>{const plot=card.querySelector('.share-trend-plot'),series=window.ETF_SHARE_TREND.series[Number(card.dataset.shareSeries)];if(plot.clientWidth>0)plot.innerHTML=chartSvg(series,plot.clientWidth)})}
