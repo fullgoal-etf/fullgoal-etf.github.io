@@ -429,9 +429,81 @@ html body #competition .company-scale-table tbody td:nth-child(9){grid-column:1/
 html body #competition .company-scale-table .company-top3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;min-width:0!important;gap:3px!important}
 html body #competition .company-scale-table .company-top3>span{min-width:0!important;padding:0 3px!important;font-size:12px!important;line-height:1.4!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;text-overflow:clip!important}
 }
-</style></head><body><p style="padding:24px;color:#53657a">正在加载ETF数据…</p><script src="assets/dashboard-app.js?v=b2580fb02fc02f8d"></script><script>
+</style><style id="other-tables-viewport-fit">
+@media(min-width:900px){
+html body #directionRankingBoard .upgrade-direction-table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+html body #directionRankingBoard .upgrade-direction-table th,html body #directionRankingBoard .upgrade-direction-table td,html body #directionRankingBoard .upgrade-direction-table td span,html body #directionRankingBoard .upgrade-direction-table td b,html body #directionRankingBoard .upgrade-direction-table td button{font-size:15px!important;padding:7px 4px!important;overflow-wrap:anywhere!important}
+html body #directionRankingBoard .upgrade-direction-table th:nth-child(1){width:5%!important}
+html body #directionRankingBoard .upgrade-direction-table th:nth-child(2){width:12%!important}
+html body #directionRankingBoard .upgrade-direction-table th:nth-child(3),html body #directionRankingBoard .upgrade-direction-table th:nth-child(4){width:7.5%!important}
+html body #directionRankingBoard .upgrade-direction-table th:nth-child(5),html body #directionRankingBoard .upgrade-direction-table th:nth-child(6){width:8.5%!important}
+html body #directionRankingBoard .upgrade-direction-table th:nth-child(7){width:12.5%!important}
+html body #directionRankingBoard .upgrade-direction-table th:nth-child(8),html body #directionRankingBoard .upgrade-direction-table td:nth-child(8){width:27.5%!important;min-width:0!important;max-width:none!important}
+html body #directionRankingBoard .upgrade-direction-table th:nth-child(9){width:11%!important}
+html body #directionRankingBoard .upgrade-direction-table td:nth-child(2){white-space:nowrap!important}
+html body #directionRankingBoard .upgrade-direction-table .direction-top3-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3px!important;min-width:0!important;width:100%!important}
+html body #directionRankingBoard .upgrade-direction-table .direction-top3-item{display:block!important;min-width:0!important;width:auto!important;text-align:center}
+html body #directionRankingBoard .upgrade-direction-table .direction-top3-item span,html body #directionRankingBoard .upgrade-direction-table .direction-top3-item b{display:block!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body #fuguo-zone table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+html body #fuguo-zone th,html body #fuguo-zone td{min-width:0!important;width:auto!important;padding:8px 3px!important;font-size:14px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body #fuguo-zone th{font-size:13px!important;line-height:1.35!important}
+html body #fuguo-zone th:nth-child(1){width:9%!important}
+html body #fuguo-zone th:nth-child(2){width:24%!important}
+html body #fuguo-zone th:nth-child(3),html body #fuguo-zone th:nth-child(4){width:17%!important}
+html body #fuguo-zone th:nth-child(5){width:20%!important}
+html body #fuguo-zone th:nth-child(6){width:13%!important}
+html body #newfunds .newfund-summary-card table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+html body #newfunds .newfund-summary-card th,html body #newfunds .newfund-summary-card td{min-width:0!important;width:auto!important;padding:8px 4px!important;font-size:15px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body #newfunds .newfund-summary-card th:nth-child(1){width:25%!important}
+html body #newfunds .newfund-summary-card th:nth-child(2){width:17%!important}
+html body #newfunds .newfund-summary-card th:nth-child(3),html body #newfunds .newfund-summary-card th:nth-child(4){width:29%!important}
+}
+@media(min-width:900px) and (max-width:1399px){html body #fuguo-zone .fuguo-ranking-grid{grid-template-columns:minmax(0,1fr)!important}}
+</style><style id="other-tables-mobile-cards">
+@media(max-width:899px){
+html body #directionRankingBoard .tablewrap,html body #fuguo-zone .tablewrap,html body #newfunds .newfund-full-table .tablewrap{overflow:visible!important;max-height:none!important}
+html body #directionRankingBoard .upgrade-direction-table,html body #fuguo-zone table,html body #newfunds .newfund-full-table table{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;table-layout:auto!important}
+html body #directionRankingBoard .upgrade-direction-table thead,html body #fuguo-zone table thead,html body #newfunds .newfund-full-table table thead{display:none!important}
+html body #directionRankingBoard .upgrade-direction-table tbody,html body #fuguo-zone table tbody,html body #newfunds .newfund-full-table table tbody{display:grid!important;gap:10px!important}
+html body #directionRankingBoard .upgrade-direction-table tbody tr:not(.upgrade-direction-detailrow),html body #fuguo-zone table tbody tr,html body #newfunds .newfund-full-table table tbody tr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;box-sizing:border-box!important;border:1px solid #dce5ee!important;border-radius:9px!important;background:#fff!important;overflow:hidden!important}
+html body #directionRankingBoard .upgrade-direction-table tbody tr.upgrade-direction-detailrow.hidden{display:none!important}
+html body #directionRankingBoard .upgrade-direction-table tbody tr.upgrade-direction-detailrow:not(.hidden){display:block!important;width:100%!important}
+html body #directionRankingBoard .upgrade-direction-table tbody tr.upgrade-direction-detailrow td{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+html body #directionRankingBoard .upgrade-direction-table tbody tr:not(.upgrade-direction-detailrow) td,html body #fuguo-zone table tbody td,html body #newfunds .newfund-full-table table tbody td{display:block!important;position:static!important;left:auto!important;width:auto!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;padding:8px 10px!important;border:0!important;box-shadow:none!important;background:transparent!important;text-align:left!important;font-size:14px!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body #directionRankingBoard .upgrade-direction-table tbody tr:not(.upgrade-direction-detailrow) td:before,html body #fuguo-zone table tbody td:before,html body #newfunds .newfund-full-table table tbody td:before{display:block!important;position:static!important;width:auto!important;height:auto!important;margin:0 0 3px!important;background:none!important;color:#667b91!important;font-size:11px!important;line-height:1.3!important;opacity:1!important}
+html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(1):before,html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(2):before,html body #fuguo-zone table tbody td:nth-child(1):before,html body #fuguo-zone table tbody td:nth-child(2):before{content:''}
+html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(3):before{content:'全市场规模'}
+html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(4):before{content:'富国规模'}
+html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(5):before{content:'市场净流入'}
+html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(6):before{content:'富国净流入'}
+html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(7):before{content:'富国市占率及变化'}
+html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(8):before{content:'净流入 TOP3'}
+html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(9):before{content:''}
+html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(2),html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(7),html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(8),html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(9){grid-column:1/-1}
+html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(2){font-size:16px!important;font-weight:700}
+html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(8),html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(9){border-top:1px solid #e5ebf2!important}
+html body #directionRankingBoard .upgrade-direction-table .direction-top3-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;min-width:0!important;width:100%!important;gap:3px!important}
+html body #directionRankingBoard .upgrade-direction-table .direction-top3-item{display:block!important;min-width:0!important;width:auto!important;text-align:center!important}
+html body #directionRankingBoard .upgrade-direction-table .direction-top3-item span,html body #directionRankingBoard .upgrade-direction-table .direction-top3-item b{display:block!important;white-space:normal!important;overflow-wrap:anywhere!important;font-size:12px!important}
+html body #fuguo-zone table tbody td:nth-child(3):before{content:'区间净流入'}
+html body #fuguo-zone .fuguo-ranking-card.out table tbody td:nth-child(3):before{content:'区间净流出'}
+html body #fuguo-zone table tbody td:nth-child(4):before{content:'最新规模'}
+html body #fuguo-zone table tbody td:nth-child(5):before{content:'市占率及变化'}
+html body #fuguo-zone table tbody td:nth-child(6):before{content:'规模排名'}
+html body #fuguo-zone table tbody td:nth-child(2){font-size:16px!important;font-weight:700}
+html body #fuguo-zone table tbody td:nth-child(5),html body #fuguo-zone table tbody td:nth-child(6){border-top:1px solid #e5ebf2!important}
+html body #newfunds .newfund-full-table table tbody td:nth-child(1):before{content:'跟踪指数'}
+html body #newfunds .newfund-full-table table tbody td:nth-child(2):before{content:'发行数量'}
+html body #newfunds .newfund-full-table table tbody td:nth-child(3):before{content:'发行规模'}
+html body #newfunds .newfund-full-table table tbody td:nth-child(4):before{content:'最新规模'}
+html body #newfunds .newfund-full-table table tbody td:nth-child(5):before{content:'规模做大'}
+html body #newfunds .newfund-full-table table tbody td:nth-child(6):before{content:'发行基金'}
+html body #newfunds .newfund-full-table table tbody td:nth-child(1),html body #newfunds .newfund-full-table table tbody td:nth-child(6){grid-column:1/-1}
+html body #newfunds .newfund-full-table table tbody td:nth-child(1){font-size:16px!important;font-weight:700}
+}
+</style><style id="other-tables-final-fit">@media(min-width:900px){html body #directionRankingBoard .upgrade-direction-table th:nth-child(3){width:8.5%!important}html body #directionRankingBoard .upgrade-direction-table th:nth-child(5),html body #directionRankingBoard .upgrade-direction-table th:nth-child(6){width:8%!important}html body #directionRankingBoard .upgrade-direction-table th:nth-child(7){width:15.5%!important}html body #directionRankingBoard .upgrade-direction-table th:nth-child(8),html body #directionRankingBoard .upgrade-direction-table td:nth-child(8){width:25.5%!important}html body #directionRankingBoard .upgrade-direction-table th:nth-child(9){width:10%!important}html body #directionRankingBoard .upgrade-direction-table td:nth-child(7) span{white-space:normal!important}html body #directionRankingBoard .upgrade-direction-table td:nth-child(2),html body #directionRankingBoard .upgrade-direction-table .upgrade-direction-category{white-space:normal!important}}@media(max-width:899px){html body #directionRankingBoard .upgrade-direction-table tbody td:nth-child(9) button{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;white-space:normal!important}html body #newfunds .newfund-summary-card table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}html body #newfunds .newfund-summary-card th,html body #newfunds .newfund-summary-card td{white-space:normal!important;overflow-wrap:anywhere!important}}</style></head><body><p style="padding:24px;color:#53657a">正在加载ETF数据…</p><script src="assets/dashboard-app.js?v=737f1de7e551fae4"></script><script>
 (()=>{
- const version='b2580fb02fc02f8d',cache=new Map(),peerCache=new Map();let cleanup=()=>{},request=0;
+ const version='737f1de7e551fae4',cache=new Map(),peerCache=new Map();let cleanup=()=>{},request=0;
  const get=path=>fetch(path+'?v='+version).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
  const load=k=>{if(!cache.has(k))cache.set(k,get('data/'+k+'.json').catch(e=>{cache.delete(k);throw e}));return cache.get(k)};
  window.ETF_LOAD_PEERS=async(k,d)=>{if(d.peer_catalog_details)return;if(!peerCache.has(k))peerCache.set(k,get('data/peers-'+k+'.json').catch(e=>{peerCache.delete(k);throw e}));d.peer_catalog_details=await peerCache.get(k);d.focus=d.peer_catalog_details.__direction_focus__||[]};
