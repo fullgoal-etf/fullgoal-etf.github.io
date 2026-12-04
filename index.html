@@ -444,17 +444,17 @@ html body #competition .company-scale-wrap,html body #competition .company-struc
 html body #competition .company-scale-table{display:table!important;width:1180px!important;min-width:1180px!important;max-width:none!important;table-layout:fixed!important}
 html body #competition .company-scale-table thead th:first-child{position:sticky!important;top:0;left:auto!important;z-index:4!important}
 html body #competition .company-scale-table tbody td:first-child{position:static!important;left:auto!important;z-index:auto!important}
-html body #competition .company-scale-table thead th:nth-child(2){position:sticky!important;top:0;left:0!important;z-index:8!important;background:#0d3158!important}
+html body #competition .company-scale-table thead th:nth-child(2){position:sticky!important;top:0;left:0!important;z-index:30!important;background:#0d3158!important}
 html body #competition .company-scale-table tbody td:nth-child(2){position:sticky!important;left:0!important;z-index:6!important;background:#f8fafc!important;box-shadow:1px 0 0 #dce3ea}
 html body #competition .company-scale-table tbody tr:nth-child(even):not(.own-row) td:nth-child(2){background:#f4f7fa!important}
 html body #competition .company-scale-table tbody tr.own-row td:nth-child(2){background:#fff4d8!important}
 html body #competition .company-structure-table thead th:first-child{position:sticky!important;top:0;left:auto!important;z-index:4!important}
 html body #competition .company-structure-table tbody td:first-child{position:static!important;left:auto!important;z-index:auto!important}
-html body #competition .company-structure-table thead th:nth-child(2){position:sticky!important;top:0;left:0!important;z-index:8!important;background:#0d3158!important}
+html body #competition .company-structure-table thead th:nth-child(2){position:sticky!important;top:0;left:0!important;z-index:30!important;background:#0d3158!important}
 html body #competition .company-structure-table tbody td:nth-child(2){position:sticky!important;left:0!important;z-index:6!important;box-shadow:1px 0 0 #dce3ea}
-}</style></head><body><p style="padding:24px;color:#53657a">正在加载ETF数据…</p><script src="assets/dashboard-app.js?v=fb0cf78f1b1fd216"></script><script>
+}</style></head><body><p style="padding:24px;color:#53657a">正在加载ETF数据…</p><script src="assets/dashboard-app.js?v=5eb0ff9a02a7966e"></script><script>
 (()=>{
- const version='fb0cf78f1b1fd216',cache=new Map(),peerCache=new Map();let cleanup=()=>{},request=0;
+ const version='5eb0ff9a02a7966e',cache=new Map(),peerCache=new Map();let cleanup=()=>{},request=0;
  const get=path=>fetch(path+'?v='+version).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
  const load=k=>{if(!cache.has(k))cache.set(k,get('data/'+k+'.json').catch(e=>{cache.delete(k);throw e}));return cache.get(k)};
  window.ETF_LOAD_PEERS=async(k,d)=>{if(d.peer_catalog_details)return;if(!peerCache.has(k))peerCache.set(k,get('data/peers-'+k+'.json').catch(e=>{peerCache.delete(k);throw e}));d.peer_catalog_details=await peerCache.get(k);d.focus=d.peer_catalog_details.__direction_focus__||[]};
