@@ -458,9 +458,18 @@ html body #competition .company-structure-table tbody td:nth-child(2){position:s
 }</style><style id="mobile-all-table-headers">@media(max-width:900px){
 html body .panel .tablewrap:has(> table),html body .peer-drawer .tablewrap:has(> table),html body .peer-table-wrap{max-height:60vh!important;overflow:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html:is(#_a,html):is(#_b,html):is(#_c,html):is(#_d,html):is(#_e,html):is(#_f,html) body table thead tr:first-child>th{position:sticky!important;top:0!important}
-}</style></head><body><p style="padding:24px;color:#53657a">正在加载ETF数据…</p><script src="assets/dashboard-app.js?v=9437110ee683de46"></script><script>
+}</style><style id="mobile-reading-space-v1">@media(max-width:900px){
+html body>header{position:relative!important;top:auto!important}
+html body>.dashboard-nav{top:0!important}
+html body #peers .peer-catalog-tools{width:100%!important;min-width:0!important;max-width:100%!important;flex:0 0 auto!important}
+html body .peer-catalog-tools #peerCategoryFilters{flex:0 1 100%!important;min-width:0!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;width:100%;max-width:100%;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+html body #peerCategoryFilters button{flex:0 0 auto!important;white-space:nowrap!important;min-height:40px!important}
+html body #peerCategoryFilters button span{display:inline!important;font-size:13px!important;margin-left:2px!important}
+html body .vu-table-shell{display:flex;flex-direction:column}
+html body .vu-table-shell .vu-scroll-hint{order:-1;margin:0 0 6px!important;padding:3px 8px!important;font-size:13px!important}
+}</style></head><body><p style="padding:24px;color:#53657a">正在加载ETF数据…</p><script src="assets/dashboard-app.js?v=d9c0bc1f24ec4098"></script><script>
 (()=>{
- const version='9437110ee683de46',cache=new Map(),peerCache=new Map();let cleanup=()=>{},request=0;
+ const version='d9c0bc1f24ec4098',cache=new Map(),peerCache=new Map();let cleanup=()=>{},request=0;
  const get=path=>fetch(path+'?v='+version).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
  const load=k=>{if(!cache.has(k))cache.set(k,get('data/'+k+'.json').catch(e=>{cache.delete(k);throw e}));return cache.get(k)};
  window.ETF_LOAD_PEERS=async(k,d)=>{if(d.peer_catalog_details)return;if(!peerCache.has(k))peerCache.set(k,get('data/peers-'+k+'.json').catch(e=>{peerCache.delete(k);throw e}));d.peer_catalog_details=await peerCache.get(k);d.focus=d.peer_catalog_details.__direction_focus__||[]};

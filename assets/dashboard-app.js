@@ -358,7 +358,7 @@ decorateTables();updateControlState();updateNavigation();
   const updatePeriodStickyTop=()=>{
     const header=document.querySelector('header'),nav=document.querySelector('.dashboard-nav');
     const navHeight=innerWidth<1200&&nav&&getComputedStyle(nav).position==='sticky'?nav.getBoundingClientRect().height:0;
-    document.documentElement.style.setProperty('--period-sticky-top',((header?.getBoundingClientRect().height||0)+navHeight)+'px');
+    document.documentElement.style.setProperty('--period-sticky-top',((header&&getComputedStyle(header).position==='sticky'?header.getBoundingClientRect().height:0)+navHeight)+'px');
   };
   const periodResize=new ResizeObserver(updatePeriodStickyTop);
   for(const element of [document.querySelector('header'),document.querySelector('.dashboard-nav')])if(element)periodResize.observe(element);
