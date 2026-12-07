@@ -467,9 +467,9 @@ html body #peerCategoryFilters button{flex:0 0 auto!important;white-space:nowrap
 html body #peerCategoryFilters button span{display:inline!important;font-size:13px!important;margin-left:2px!important}
 html body .vu-table-shell{display:flex;flex-direction:column}
 html body .vu-table-shell .vu-scroll-hint{order:-1;margin:0 0 6px!important;padding:3px 8px!important;font-size:13px!important}
-}</style></head><body><p style="padding:24px;color:#53657a">正在加载ETF数据…</p><script src="assets/dashboard-app.js?v=d9c0bc1f24ec4098"></script><script>
+}</style></head><body><p style="padding:24px;color:#53657a">正在加载ETF数据…</p><script src="assets/dashboard-app.js?v=ed4a5330f1ce8304"></script><script>
 (()=>{
- const version='d9c0bc1f24ec4098',cache=new Map(),peerCache=new Map();let cleanup=()=>{},request=0;
+ const version='ed4a5330f1ce8304',cache=new Map(),peerCache=new Map();let cleanup=()=>{},request=0;
  const get=path=>fetch(path+'?v='+version).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
  const load=k=>{if(!cache.has(k))cache.set(k,get('data/'+k+'.json').catch(e=>{cache.delete(k);throw e}));return cache.get(k)};
  window.ETF_LOAD_PEERS=async(k,d)=>{if(d.peer_catalog_details)return;if(!peerCache.has(k))peerCache.set(k,get('data/peers-'+k+'.json').catch(e=>{peerCache.delete(k);throw e}));d.peer_catalog_details=await peerCache.get(k);d.focus=d.peer_catalog_details.__direction_focus__||[]};
